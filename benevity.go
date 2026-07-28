@@ -53,8 +53,11 @@ func downloadReceipts(browser *rod.Browser, year int, month time.Month) (string,
 
 	fmt.Println("✓ Logged in to Benevity.")
 
-	// Navigate to receipt list.
-	page.MustNavigate(benevityReceiptURL)
+	// Navigate to receipt list. ERR_ABORTED is expected when the server
+	// redirects mid-navigation (e.g. SSO); the page still lands correctly.
+	if err := page.Navigate(benevityReceiptURL); err != nil && !strings.Contains(err.Error(), "ERR_ABORTED") {
+		return "", nil, fmt.Errorf("navigate to receipt list: %w", err)
+	}
 	page.MustWaitStable()
 	fmt.Println("  Navigated to receipt list.")
 
