@@ -11,7 +11,7 @@ import (
 func main() {
 	year, month := parseArgs()
 
-	fmt.Printf("Benevity → Sync.com receipt transfer for %d-%02d\n\n", year, month)
+	fmt.Printf("Benevity → Google Drive receipt transfer for %d-%02d\n\n", year, month)
 
 	browser, err := launchBrowser()
 	if err != nil {
@@ -34,9 +34,9 @@ func main() {
 		os.Exit(1)
 	}
 
-	// Phase 2: Upload to Sync.com.
-	if err := uploadToSync(files, year, month); err != nil {
-		fmt.Fprintf(os.Stderr, "Error uploading to Sync.com: %v\n", err)
+	// Phase 2: Copy to the mounted Google Drive folder.
+	if err := copyToGoogleDrive(files, year, month); err != nil {
+		fmt.Fprintf(os.Stderr, "Error copying to Google Drive: %v\n", err)
 		os.Exit(1)
 	}
 
@@ -55,7 +55,7 @@ func parseArgs() (int, time.Month) {
 	if arg == "-h" || arg == "--help" {
 		fmt.Println("Usage: benevity-to-sync [YYYY-MM]")
 		fmt.Println()
-		fmt.Println("Downloads donation receipts from Benevity and uploads them to Sync.com.")
+		fmt.Println("Downloads donation receipts from Benevity and copies them to Google Drive.")
 		fmt.Println("If no date is specified, the current year and month are used.")
 		os.Exit(0)
 	}

@@ -9,7 +9,7 @@ import (
 	"time"
 )
 
-const syncBaseDir = "~/Sync/Benevity Receipts"
+const driveBaseDir = "~/Library/CloudStorage/GoogleDrive-ycombinator@gmail.com/My Drive/Sync/Benevity Receipts"
 
 func expandHome(path string) string {
 	if strings.HasPrefix(path, "~/") {
@@ -19,12 +19,11 @@ func expandHome(path string) string {
 	return path
 }
 
-// uploadToSync copies the given files into the local Sync folder at
-// ~/Sync/Benevity Receipts/YYYY/YYYY-MM/. The Sync.com desktop client
-// will automatically upload them.
-func uploadToSync(files []string, year int, month time.Month) error {
+// copyToGoogleDrive copies receipts into the mounted Google Drive folder under
+// YYYY/YYYY-MM/. Google Drive for desktop handles uploading them.
+func copyToGoogleDrive(files []string, year int, month time.Month) error {
 	monthStr := fmt.Sprintf("%d-%02d", year, month)
-	targetDir := filepath.Join(expandHome(syncBaseDir), fmt.Sprintf("%d", year), monthStr)
+	targetDir := filepath.Join(expandHome(driveBaseDir), fmt.Sprintf("%d", year), monthStr)
 
 	// Create the target directory if it doesn't exist.
 	if err := os.MkdirAll(targetDir, 0755); err != nil {
@@ -50,7 +49,7 @@ func uploadToSync(files []string, year int, month time.Month) error {
 		}
 	}
 
-	// Copy files to the Sync folder.
+	// Copy files to the Google Drive folder.
 	fmt.Printf("  Copying %d file(s) to %s\n", len(files), targetDir)
 	for _, src := range files {
 		filename := filepath.Base(src)
@@ -64,7 +63,7 @@ func uploadToSync(files []string, year int, month time.Month) error {
 	}
 
 	fmt.Printf("\n✓ Receipts saved to %s\n", targetDir)
-	fmt.Println("  The Sync.com desktop client will upload them automatically.")
+	fmt.Println("  Google Drive for desktop will upload them automatically.")
 	return nil
 }
 
