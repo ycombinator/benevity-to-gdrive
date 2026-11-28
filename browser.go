@@ -15,7 +15,7 @@ const bravePath = "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser"
 
 func profileDir() string {
 	home, _ := os.UserHomeDir()
-	return filepath.Join(home, ".benevity-to-sync", "chrome-profile")
+	return filepath.Join(home, ".benevity-to-gdrive", "chrome-profile")
 }
 
 func launchBrowser() (*rod.Browser, error) {

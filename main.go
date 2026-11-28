@@ -53,7 +53,7 @@ func parseArgs() (int, time.Month) {
 
 	arg := os.Args[1]
 	if arg == "-h" || arg == "--help" {
-		fmt.Println("Usage: benevity-to-sync [YYYY-MM]")
+		fmt.Println("Usage: benevity-to-gdrive [YYYY-MM]")
 		fmt.Println()
 		fmt.Println("Downloads donation receipts from Benevity and copies them to Google Drive.")
 		fmt.Println("If no date is specified, the current year and month are used.")

@@ -1,4 +1,4 @@
-# benevity-to-sync
+# benevity-to-gdrive
 
 Downloads donation receipts from Benevity and copies them to Google Drive.
 
@@ -21,8 +21,8 @@ go run . [YYYY-MM]
 Or build and run:
 
 ```
-go build -o benevity-to-sync .
-./benevity-to-sync [YYYY-MM]
+go build -o benevity-to-gdrive .
+./benevity-to-gdrive [YYYY-MM]
 ```
 
 - **With no arguments** -- uses the current year and month.

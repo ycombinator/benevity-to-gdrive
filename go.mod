@@ -1,4 +1,4 @@
-module github.com/ycombinator/benevity-to-sync
+module github.com/ycombinator/benevity-to-gdrive
 
 go 1.21.9
 
